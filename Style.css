@@ -112,3 +112,13 @@ body{background:var(--paper)}
 .contact-links .print-portfolio:hover{color:var(--lime);background:transparent}.contact-links .print-portfolio span{font-size:17px}.contact-links .print-portfolio b{font-size:22px;color:var(--lime)}
 .profile-education-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}.profile-education-actions .print-portfolio{justify-content:center;min-height:44px}
 @media print{.print-portfolio{display:none!important}}
+
+/* Personal brand */
+.brand{gap:12px;flex-shrink:0}
+.brand-mark{width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #91cbed80;border-radius:10px;background:linear-gradient(145deg,#1d5b88,#0c2a49);box-shadow:inset 0 1px 0 #ffffff24,0 7px 18px #03152a45;color:#fff;font:800 31px/1 Manrope,Arial,sans-serif;letter-spacing:-3px;padding-inline-end:3px}
+.brand-mark span{color:#8ed8ff}
+.brand-name{font:800 14px/1.15 Manrope,Arial,sans-serif;letter-spacing:1.1px;color:#fff;white-space:nowrap}
+.brand-name small{font:600 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:1.25px;color:#b6d0e1;margin-top:6px}
+.brand:hover .brand-mark{border-color:#b7e5ff;background:linear-gradient(145deg,#2676a9,#103b62)}
+@media(max-width:950px){.nav-wrap{height:auto;min-height:92px;flex-wrap:wrap;gap:14px 24px;padding-block:16px}}
+@media(max-width:600px){.nav-wrap{min-height:78px}.brand-mark{width:44px;height:44px;font-size:29px}.brand-name{font-size:13px}.brand-name small{font-size:8px}}
