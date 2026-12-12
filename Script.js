@@ -76,6 +76,8 @@ Object.assign(translations, {
   'بكالوريوس هندسة القوى والآلات الكهربائية': 'B.Sc. in Electrical Power and Machines Engineering', 'جامعة الأزهر': 'Al-Azhar University'
 });
 
+Object.assign(translations, { 'طباعة معرض الأعمال': 'Print portfolio' });
+
 const translatedNodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 while (walker.nextNode()) {
@@ -192,3 +194,26 @@ function updateProgress() {
 window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 updateProgress();
+
+
+// Print the complete portfolio only after its illustrations and fonts are ready.
+async function printPortfolio() {
+  const printButton = document.querySelector('button.print-portfolio');
+  if (printButton) { printButton.disabled = true; printButton.setAttribute('aria-busy', 'true'); }
+  try {
+    const images = [...document.querySelectorAll('main img')];
+    images.forEach(image => { image.loading = 'eager'; });
+    await Promise.all(images.map(image => image.decode().catch(() => {})));
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    window.print();
+  } finally {
+    if (printButton) { printButton.disabled = false; printButton.removeAttribute('aria-busy'); }
+  }
+}
+const printButton = document.querySelector('button.print-portfolio');
+if (printButton) printButton.addEventListener('click', printPortfolio);
+if (printButton && new URLSearchParams(location.search).get('print') === '1') {
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (document.readyState === 'complete') printPortfolio();
+  else window.addEventListener('load', printPortfolio, { once: true });
+}
