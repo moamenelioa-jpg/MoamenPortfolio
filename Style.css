@@ -106,3 +106,9 @@ body{background:var(--paper)}
   .section-heading{break-after:avoid;page-break-after:avoid}
   .contact{break-inside:auto;page-break-inside:auto}
 }
+
+/* Print option below the CV */
+.contact-links .print-portfolio{display:flex;width:100%;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid #ffffff30;border-radius:0;background:transparent;color:#fff;padding:20px 0;text-align:start;font:700 17px Manrope,Cairo,Arial,sans-serif}
+.contact-links .print-portfolio:hover{color:var(--lime);background:transparent}.contact-links .print-portfolio span{font-size:17px}.contact-links .print-portfolio b{font-size:22px;color:var(--lime)}
+.profile-education-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}.profile-education-actions .print-portfolio{justify-content:center;min-height:44px}
+@media print{.print-portfolio{display:none!important}}
