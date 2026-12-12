@@ -76,7 +76,7 @@ Object.assign(translations, {
   'بكالوريوس هندسة القوى والآلات الكهربائية': 'B.Sc. in Electrical Power and Machines Engineering', 'جامعة الأزهر': 'Al-Azhar University'
 });
 
-Object.assign(translations, { 'طباعة معرض الأعمال': 'Print portfolio' });
+Object.assign(translations, { 'طباعة معرض الأعمال': 'Print portfolio', 'نسخة للطباعة أو الحفظ': 'Print or save a copy' });
 
 const translatedNodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
