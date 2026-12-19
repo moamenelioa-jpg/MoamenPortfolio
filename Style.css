@@ -165,3 +165,9 @@ html[dir="ltr"] .hero-media::after{background:linear-gradient(90deg,rgba(5,22,43
 /* Breathing room below the homepage introduction */
 .hero{padding-bottom:65px}
 @media(max-width:600px){.hero{padding-bottom:48px}}
+
+/* Logos for the Fast Vision freelance experience */
+.experience-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.experience-logos{display:flex;align-items:center;gap:8px;flex-shrink:0;direction:ltr}
+.experience-logos img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #dfebf4;border-radius:8px;padding:5px}
+@media print{.experience-card-head{gap:2mm}.experience-logos{gap:1mm}.experience-logos img{width:9mm!important;height:9mm!important;padding:1mm;border-radius:1mm}}
