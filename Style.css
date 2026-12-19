@@ -135,3 +135,21 @@ html[dir="ltr"] .hero-media::after{background:linear-gradient(90deg,rgba(5,22,43
 @media(max-width:600px){.hero{min-height:0}.hero-media::after,html[dir="ltr"] .hero-media::after{background:linear-gradient(180deg,rgba(5,22,43,.88),rgba(5,22,43,.78) 55%,rgba(5,22,43,.92))}.hero-bottom{gap:14px;align-items:center;flex-wrap:wrap}.hero-bottom-actions{gap:14px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none!important;transition:none}}
 @media print{.hero-media,.hero-video-toggle{display:none!important}}
+
+/* Illustrative photographs for the expertise cards */
+.skill{overflow:hidden}
+.skill-photo{position:relative;aspect-ratio:2/1;margin:-30px -30px 24px;overflow:hidden;background:#dbeaf5}
+.skill-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,31,54,.25),transparent 50%);pointer-events:none}
+.skill-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.skill:hover .skill-photo img{transform:scale(1.035)}
+.skill-number,html[lang="en"] .skill-number{top:16px;z-index:1;color:#fff;background:rgba(7,31,53,.76);padding:7px 9px;border-radius:4px;letter-spacing:.04em}
+.skill-number{left:16px}html[lang="en"] .skill-number{right:16px}
+.skills-photo-credit{margin:18px 0 0;color:#617d93;font-size:11px}
+.skills-photo-credit a{color:#1768ad;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.skill-photo img{transition:none}.skill:hover .skill-photo img{transform:none}}
+@media print{
+  .skill-photo{height:23mm!important;aspect-ratio:auto!important;margin:0 0 2mm!important;border-radius:1mm}
+  .skill-photo::after{display:none}
+  .skill-photo img,.skill:hover .skill-photo img{height:100%!important;transform:none!important}
+  .skills-photo-credit{font-size:6.5pt!important;margin:2mm 0 0!important}
+}

@@ -78,6 +78,17 @@ Object.assign(translations, {
 
 Object.assign(translations, { 'طباعة معرض الأعمال': 'Print portfolio', 'نسخة للطباعة أو الحفظ': 'Print or save a copy' });
 
+// Illustrative skill photographs and their accessible descriptions.
+Object.assign(translations, {
+  'صور توضيحية من': 'Illustrative photos from',
+  'مهندس يراجع تصاميم مبنى على شاشتي حاسوب': 'An engineer reviewing building designs on two computer screens',
+  'فني يعمل على قواطع لوحة كهربائية': 'A technician working on circuit breakers in an electrical panel',
+  'وحدات إضاءة حديثة في سقف مساحة عمل': 'Modern ceiling lighting in a workspace',
+  'كابلات شبكة متصلة بمعدات الاتصالات': 'Network cables connected to communications equipment',
+  'نقطة إنذار حريق حمراء مثبتة على الحائط': 'A red fire alarm call point mounted on a wall',
+  'مخطط فني وقلم على مكتب': 'A technical drawing and pencil on a desk'
+});
+
 const translatedNodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 while (walker.nextNode()) {
