@@ -62,7 +62,7 @@ Object.assign(translations, {
   'فاست فيجن · عمل حر': 'Fast Vision · Freelance',
   'أوراسكوم للإنشاءات · مشروع فندق بورتولونا، رأس الحكمة': 'Orascom Construction · Portaluna Hotel project, Ras El Hekma',
   'جامعة الأزهر · 2023': 'Al-Azhar University · 2023',
-  '/ خبرتي': '/ EXPERIENCE', 'من المخطط': 'From drawings', 'إلى التشغيل.': 'to commissioning.',
+  '/ خبرتي': '/ EXPERIENCE', 'الخبرة العملية': 'Professional experience',
   'خبرة تشمل المكتب الفني والتنفيذ بالموقع واختبارات الأنظمة الكهربائية.': 'Experience across technical office work, site execution, and electrical systems testing.',
   'الاختبار والتشغيل': 'Testing & commissioning',
   'أعمال اختبار وتشغيل لأنظمة توزيع القوى ولوحات الجهد المنخفض والجهد المتوسط ووحدات RMU، مع مراجعة واجهات إنذار الحريق وأنظمة إدارة المباني.': 'Testing and commissioning work on power distribution, LV and MV switchgear, and RMUs, including review of fire alarm and building management system interfaces.',
