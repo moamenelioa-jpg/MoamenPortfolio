@@ -89,7 +89,7 @@ Object.assign(translations, {
   'مخطط فني وقلم على مكتب': 'A technical drawing and pencil on a desk'
 });
 
-Object.assign(translations, { 'شعار فاست فيجن': 'Fast Vision logo', 'شعار منصة Freelancer': 'Freelancer platform logo' });
+Object.assign(translations, { 'شعار أوراسكوم للإنشاءات': 'Orascom Construction logo', 'شعار فاست فيجن': 'Fast Vision logo', 'شعار منصة Freelancer': 'Freelancer platform logo' });
 
 const translatedNodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
