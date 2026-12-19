@@ -169,9 +169,11 @@ html[dir="ltr"] .hero-media::after{background:linear-gradient(90deg,rgba(5,22,43
 /* Logos for the Fast Vision freelance experience */
 .experience-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .experience-logos{display:flex;align-items:center;gap:8px;flex-shrink:0;direction:ltr}
-.experience-logos img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #dfebf4;border-radius:8px;padding:5px}
-@media print{.experience-card-head{gap:2mm}.experience-logos{gap:1mm}.experience-logos img{width:9mm!important;height:9mm!important;padding:1mm;border-radius:1mm}}
+.experience-logos img{width:52px;height:52px;object-fit:contain;border:0;border-radius:0;padding:0}
+@media print{.experience-card-head{gap:2mm}.experience-logos{gap:1mm}.experience-logos img{width:9mm!important;height:9mm!important;padding:0;border:0;border-radius:0}}
 
 /* Wide company wordmark on the Orascom experience */
-.experience-logos img.experience-logo-wide{width:110px;object-fit:cover;padding:0}
+.experience-logos img.experience-logo-wide{width:130px;object-fit:cover;padding:0}
 @media print{.experience-logos img.experience-logo-wide{width:23mm!important;padding:0}}
+
+@media(max-width:600px){.experience-logos img{width:44px;height:44px}.experience-logos img.experience-logo-wide{width:110px}}
