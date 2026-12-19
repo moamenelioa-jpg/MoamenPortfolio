@@ -177,3 +177,8 @@ html[dir="ltr"] .hero-media::after{background:linear-gradient(90deg,rgba(5,22,43
 @media print{.experience-logos img.experience-logo-wide{width:23mm!important;padding:0}}
 
 @media(max-width:600px){.experience-logos img{width:44px;height:44px}.experience-logos img.experience-logo-wide{width:110px}}
+
+/* Match the visual size of the Tower mark to the other company logos */
+.experience-logos img.experience-logo-tower{width:64px;height:64px}
+@media(max-width:600px){.experience-logos img.experience-logo-tower{width:54px;height:54px}}
+@media print{.experience-logos img.experience-logo-tower{width:11mm!important;height:11mm!important}}
