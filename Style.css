@@ -122,3 +122,16 @@ body{background:var(--paper)}
 .brand:hover .brand-mark{border-color:#b7e5ff;background:linear-gradient(145deg,#2676a9,#103b62)}
 @media(max-width:950px){.nav-wrap{height:auto;min-height:92px;flex-wrap:wrap;gap:14px 24px;padding-block:16px}}
 @media(max-width:600px){.nav-wrap{min-height:78px}.brand-mark{width:44px;height:44px;font-size:29px}.brand-name{font-size:13px}.brand-name small{font-size:8px}}
+
+/* Homepage video background */
+.hero{position:relative;isolation:isolate;min-height:610px}
+.hero-media{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:#0b2b49}
+.hero-media .hero-poster,.hero-media .hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-video{opacity:0;transition:opacity .6s ease}.hero-media.has-video .hero-video{opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(5,22,43,.97) 0%,rgba(6,27,51,.90) 35%,rgba(7,31,55,.54) 73%,rgba(8,30,52,.53) 100%),linear-gradient(0deg,rgba(5,25,45,.85),transparent 42%)}
+html[dir="ltr"] .hero-media::after{background:linear-gradient(90deg,rgba(5,22,43,.97) 0%,rgba(6,27,51,.90) 35%,rgba(7,31,55,.54) 73%,rgba(8,30,52,.53) 100%),linear-gradient(0deg,rgba(5,25,45,.85),transparent 42%)}
+.hero-grid{display:block}.hero-copy{max-width:700px}.hero-description{text-shadow:0 1px 10px #04162a}.hero h1{text-shadow:0 4px 26px #04162a55}
+.hero-bottom-actions{display:flex;align-items:center;gap:24px}.hero-video-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #b8def570;border-radius:4px;padding:6px 11px;background:#082641a8;color:#e8f6ff;font:700 11px Cairo,Tahoma,Arial,sans-serif;cursor:pointer}.hero-video-toggle:hover{background:#15527d}.hero-video-toggle:focus-visible{outline:3px solid #a8e2ff;outline-offset:4px}.hero-video-toggle[hidden]{display:none}.hero-video-icon{font:700 13px Arial,sans-serif}.hero-bottom-actions a span{margin-inline-start:7px}
+@media(max-width:600px){.hero{min-height:0}.hero-media::after,html[dir="ltr"] .hero-media::after{background:linear-gradient(180deg,rgba(5,22,43,.88),rgba(5,22,43,.78) 55%,rgba(5,22,43,.92))}.hero-bottom{gap:14px;align-items:center;flex-wrap:wrap}.hero-bottom-actions{gap:14px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none!important;transition:none}}
+@media print{.hero-media,.hero-video-toggle{display:none!important}}
