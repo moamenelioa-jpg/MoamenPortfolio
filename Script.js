@@ -229,25 +229,15 @@ if (printButton && new URLSearchParams(location.search).get('print') === '1') {
   else window.addEventListener('load', printPortfolio, { once: true });
 }
 
-// The background video is decorative; users can pause it or use the still poster.
+// Play the decorative background only when motion is welcome.
 const heroMedia = document.querySelector('.hero-media');
 const heroVideo = document.querySelector('.hero-video');
-const heroVideoToggle = document.querySelector('.hero-video-toggle');
-if (heroMedia && heroVideo && heroVideoToggle) {
+if (heroMedia && heroVideo) {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const icon = heroVideoToggle.querySelector('.hero-video-icon');
-  const label = heroVideoToggle.querySelector('.hero-video-label');
-  function updateVideoControl() {
-    const english = document.documentElement.lang === 'en';
-    const playing = !heroVideo.paused;
-    label.textContent = playing ? (english ? 'Pause video' : 'إيقاف الفيديو') : (english ? 'Play video' : 'تشغيل الفيديو');
-    icon.textContent = playing ? 'Ⅱ' : '▶';
-  }
   async function startHeroVideo() {
     if (motionPreference.matches) {
       heroVideo.pause();
       heroMedia.classList.remove('has-video');
-      heroVideoToggle.hidden = true;
       heroVideo.removeAttribute('src');
       heroVideo.load();
       return;
@@ -255,24 +245,12 @@ if (heroMedia && heroVideo && heroVideoToggle) {
     if (!heroVideo.getAttribute('src')) heroVideo.src = heroVideo.dataset.src;
     try {
       await heroVideo.play();
-      heroMedia.classList.add('has-video');
-      heroVideoToggle.hidden = false;
-      updateVideoControl();
+      if (!motionPreference.matches) heroMedia.classList.add('has-video');
     } catch (_) {
       heroMedia.classList.remove('has-video');
-      heroVideoToggle.hidden = true;
     }
   }
-  heroVideoToggle.addEventListener('click', async () => {
-    if (heroVideo.paused) {
-      try { await heroVideo.play(); } catch (_) { heroVideoToggle.hidden = true; heroMedia.classList.remove('has-video'); }
-    } else heroVideo.pause();
-    updateVideoControl();
-  });
-  heroVideo.addEventListener('playing', updateVideoControl);
-  heroVideo.addEventListener('pause', updateVideoControl);
-  heroVideo.addEventListener('error', () => { heroMedia.classList.remove('has-video'); heroVideoToggle.hidden = true; });
-  if (toggle) toggle.addEventListener('click', updateVideoControl);
+  heroVideo.addEventListener('error', () => heroMedia.classList.remove('has-video'));
   if (motionPreference.addEventListener) motionPreference.addEventListener('change', startHeroVideo);
   else if (motionPreference.addListener) motionPreference.addListener(startHeroVideo);
   startHeroVideo();

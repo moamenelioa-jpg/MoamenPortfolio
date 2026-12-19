@@ -161,3 +161,7 @@ html[dir="ltr"] .hero-media::after{background:linear-gradient(90deg,rgba(5,22,43
 .brand-role{color:#b6d0e1;font:600 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:1.25px;white-space:nowrap;padding-left:5px}
 .brand:hover .brand-logo-window img{opacity:.85}
 @media(max-width:600px){.brand-logo-window{width:170px;height:34px}.brand-role{font-size:8px}}
+
+/* Breathing room below the homepage introduction */
+.hero{padding-bottom:65px}
+@media(max-width:600px){.hero{padding-bottom:48px}}
